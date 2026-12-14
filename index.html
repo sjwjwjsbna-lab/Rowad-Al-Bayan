@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>البيان | الذكاء الاصطناعي واللغة العربية</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Tahoma,sans-serif;scroll-behavior:smooth}
+:root{--bg:#0a1931;--card:#122a52;--text:#fff;--muted:#dbe6ff;--gold:#d4af37;--border:rgba(212,175,55,.45);--shadow:rgba(0,0,0,.4)}
+[data-theme="light"]{--bg:#f8fafc;--card:#fff;--text:#0a1931;--muted:#475569;--gold:#a07c00;--border:rgba(160,124,0,.35);--shadow:rgba(0,0,0,.12)}
+body{background:var(--bg);color:var(--text);overflow-x:hidden;transition:.3s}
+header{position:fixed;top:0;right:0;left:0;z-index:100;background:var(--bg);padding:12px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;border-bottom:2px solid var(--gold)}
+.logo{font-size:clamp(20px,4vw,26px);font-weight:900;color:var(--gold);line-height:1.1}
+.logo span{color:var(--text);font-size:13px;display:block;font-weight:400}
+.controls{display:flex;gap:8px;flex-wrap:wrap}
+.controls button{background:var(--gold);color:#0a1931;border:none;padding:9px 16px;border-radius:20px;font-weight:900;cursor:pointer;font-size:13px}
+.controls button.outline{background:transparent;color:var(--gold);border:2px solid var(--gold)}
+nav{display:flex;gap:5px;flex-wrap:wrap}
+nav a{color:var(--text);text-decoration:none;padding:6px 12px;font-weight:700;font-size:clamp(13px,2.5vw,16px)}
+.hero{min-height:95vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:130px 5% 60px}
+.hero h1{font-size:clamp(32px,7vw,52px);line-height:1.3}
+.hero h1 b{color:var(--gold)}
+.hero p{font-size:clamp(16px,3vw,19px);color:var(--muted);max-width:700px;margin:20px auto;line-height:1.8}
+.btn{background:var(--gold);color:#0a1931;padding:14px 28px;border-radius:30px;text-decoration:none;font-weight:900;display:inline-block;margin-top:10px;cursor:pointer;border:none;font-size:16px}
+section{padding:70px 5%;max-width:1100px;margin:auto}
+h2{font-size:clamp(24px,5vw,32px);color:var(--gold);margin-bottom:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:25px}
+.card h3{font-size:clamp(19px,4vw,22px);margin-bottom:10px}
+.card p{line-height:1.8;color:var(--muted)}
+.source{display:inline-block;margin-top:15px;background:var(--bg);border:1px solid var(--gold);color:var(--gold);padding:8px 16px;border-radius:20px;text-decoration:none;font-size:14px;font-weight:700}
+.source:hover{background:var(--gold);color:#0a1931}
+.big-box{background:var(--card);border:2px solid var(--gold);border-radius:25px;padding:30px;text-align:center}
+.big-box h3{font-size:clamp(19px,4vw,24px);line-height:1.7}
+/* المعرض */
+.gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:15px;margin-bottom:20px}
+.gallery-grid img{width:100%;height:180px;object-fit:cover;border-radius:15px;border:2px solid var(--gold);cursor:pointer;transition:.3s}
+.gallery-grid img:hover{transform:scale(1.05)}
+#lightbox{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.92);z-index:1000;justify-content:center;align-items:center;flex-direction:column;padding:20px}
+#lightbox.show{display:flex}
+#lightboxImg{max-width:90%;max-height:75vh;border-radius:15px;border:3px solid var(--gold)}
+.close-btn{position:absolute;top:20px;left:25px;color:#fff;font-size:28px;cursor:pointer}
+.lightbox-controls{display:flex;gap:10px;margin-top:15px}
+.lightbox-controls button{background:var(--gold);color:#0a1931;border:none;padding:10px 20px;border-radius:20px;font-weight:900;cursor:pointer}
+footer{text-align:center;padding:25px;color:#94a3b8;border-top:1px solid var(--border)}
+@media(max-width:600px){
+  header{justify-content:center;text-align:center}
+  .logo{width:100%;text-align:center}
+  .controls{width:100%;justify-content:center}
+  nav{width:100%;justify-content:center}
+  .hero{padding:150px 4% 50px}
+  section{padding:50px 4%}
+  .big-box{padding:20px}
+  .gallery-grid{grid-template-columns:repeat(2,1fr)}
+  .gallery-grid img{height:130px}
+  .btn{width:100%;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo" data-ar="البيان" data-en="Al-Bayan">البيان<span data-ar="فريق روّاد البيان" data-en="Rowad Al-Bayan Team">فريق روّاد البيان</span></div>
+  <div class="controls">
+    <button id="langBtn" onclick="toggleLang()">English</button>
+    <button id="themeBtn" class="outline" onclick="toggleTheme()">☀️ نهار</button>
+  </div>
+  <nav>
+    <a href="#research" data-ar="البحث" data-en="Research">البحث</a>
+    <a href="#exp" data-ar="التجربة" data-en="Experiment">التجربة</a>
+    <a href="#survey" data-ar="الاستبيان" data-en="Survey">الاستبيان</a>
+    <a href="#gallery" data-ar="المعرض" data-en="Gallery">المعرض</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <div>
+    <h1><span data-ar="الذكاء الاصطناعي" data-en="Artificial Intelligence">الذكاء الاصطناعي</span><br><b data-ar="واللغة العربية" data-en="And Arabic Language">واللغة العربية</b><br><span data-ar="بين الإبداع والاعتماد" data-en="Between Creativity and Dependence">بين الإبداع والاعتماد</span></h1>
+    <p data-ar="هل الآلة بتساعدنا نكتب أحسن، ولا بتخلينا ننسى لغتنا؟" data-en="Does the machine help us write better, or make us forget our language?">هل الآلة بتساعدنا نكتب أحسن، ولا بتخلينا ننسى لغتنا؟</p>
+    <a class="btn" href="#research" data-ar="ابدأ الرحلة ↓" data-en="Start Journey ↓">ابدأ الرحلة ↓</a>
+  </div>
+</div>
+
+<section id="research">
+  <h2 data-ar="1. سؤال البحث" data-en="1. Research Question">1. سؤال البحث</h2>
+  <div class="big-box">
+    <h3 data-ar="كيف تؤثر أدوات الذكاء الاصطناعي التوليدي على مهارات التعبير والكتابة لدى شباب الوطن العربي؟" data-en="How do generative AI tools affect expression and writing skills among Arab youth?">كيف تؤثر أدوات الذكاء الاصطناعي التوليدي على مهارات التعبير والكتابة لدى شباب الوطن العربي؟</h3><br>
+    <a class="source" href="https://www.unesco.org/en/arabic-language" target="_blank" rel="noopener" data-ar="📚 المصدر: اليونسكو - العربية والذكاء الاصطناعي ↗" data-en="📚 Source: UNESCO - Arabic and AI ↗">📚 المصدر: اليونسكو - العربية والذكاء الاصطناعي ↗</a>
+  </div>
+</section>
+
+<section id="exp">
+  <h2 data-ar="2. التجربة العملية" data-en="2. Practical Experiment">2. التجربة العملية</h2>
+  <div class="grid">
+    <div class="card"><h3 data-ar="✍️ التجربة" data-en="✍️ Experiment">✍️ التجربة</h3><p data-ar="كتبنا فقرة فيها 10 أخطاء، والذكاء الاصطناعي صحح 8 وغلط في 2." data-en="We wrote a paragraph with 10 mistakes. AI fixed 8 and made 2 mistakes.">كتبنا فقرة فيها 10 أخطاء، والذكاء الاصطناعي صحح 8 وغلط في 2.</p>
+    <a class="source" href="https://cms.qrta.edu.jo/ar/content/%D8%AA%D8%B9%D9%84%D9%8A%D9%85-%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9-%D9%88%D8%A5%D9%83%D8%B1%D8%A7%D9%87%D8%A7%D8%AA-%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A" target="_blank" rel="noopener" data-ar="📚 المصدر: تعليم العربية وإكراهات الذكاء الاصطناعي ↗" data-en="📚 Source: Teaching Arabic and AI Challenges ↗">📚 المصدر: تعليم العربية وإكراهات الذكاء الاصطناعي ↗</a></div>
+    <div class="card"><h3 data-ar="⚠️ لماذا يغلط؟" data-en="⚠️ Why Does It Fail?">⚠️ لماذا يغلط؟</h3><p data-ar="النماذج بتتعثر في اللهجات والسياق الثقافي، وده بيخليها تولد معلومات مضللة أحياناً." data-en="Models struggle with dialects and cultural context, sometimes generating misleading info.">النماذج بتتعثر في اللهجات والسياق الثقافي، وده بيخليها تولد معلومات مضللة أحياناً.</p>
+    <a class="source" href="https://mittrarabia.com/" target="_blank" rel="noopener" data-ar="📚 المصدر: لماذا تفشل النماذج في فهم اللهجات العربية؟ ↗" data-en="📚 Source: Why Models Fail Arabic Dialects? ↗">📚 المصدر: لماذا تفشل النماذج في فهم اللهجات العربية؟ ↗</a></div>
+    <div class="card"><h3 data-ar="🧠 خطر الاعتماد" data-en="🧠 Dependence Risk">🧠 خطر الاعتماد</h3><p data-ar="كلما زادت ثقتك في الآلة، قل جهدك في التفكير النقدي." data-en="The more you trust the machine, the less you think critically.">كلما زادت ثقتك في الآلة، قل جهدك في التفكير النقدي.</p>
+    <a class="source" href="https://www.almasryalyoum.com/" target="_blank" rel="noopener" data-ar="📚 المصدر: المصري اليوم - مخاطر الاعتماد الأعمى ↗" data-en="📚 Source: Al-Masry Al-Youm - Blind Dependence Risks ↗">📚 المصدر: المصري اليوم - مخاطر الاعتماد الأعمى ↗</a></div>
+  </div>
+</section>
+
+<section id="survey">
+  <h2 data-ar="3. الاستبيان" data-en="3. Survey">3. الاستبيان</h2>
+  <div class="big-box">
+    <h3 data-ar="سألنا 20 طالباً: 15 يستخدمونه، ومن الـ 15 دول 8 معتمدون عليه تماماً" data-en="We asked 20 students: 15 use it, and from those 15, 8 depend on it completely">سألنا 20 طالباً: 15 يستخدمونه، ومن الـ 15 دول 8 معتمدون عليه تماماً</h3>
+    <p data-ar="الـ 8 جزء من الـ 15، مش زيادة عليهم." data-en="The 8 are part of the 15, not added to them.">الـ 8 جزء من الـ 15، مش زيادة عليهم.</p><br>
+    <a class="source" href="https://docs.google.com/forms" target="_blank" rel="noopener" data-ar="📊 المصدر: استبيان الفريق - جوجل فورم ↗" data-en="📊 Source: Team Survey - Google Form ↗">📊 المصدر: استبيان الفريق - جوجل فورم ↗</a>
+  </div>
+</section>
+
+<section>
+  <h2 data-ar="4. كل المصادر في مكان واحد" data-en="4. All Sources in One Place">4. كل المصادر في مكان واحد</h2>
+  <div class="card">
+    <p><span data-ar="1. اليونسكو - اللغة العربية والذكاء الاصطناعي:" data-en="1. UNESCO - Arabic and AI:">1. اليونسكو - اللغة العربية والذكاء الاصطناعي:</span> <a style="color:#d4af37" href="https://www.unesco.org/en/arabic-language" target="_blank" rel="noopener">افتح المصدر ↗</a></p><br>
+    <p><span data-ar="2. مقال تعليم العربية وإكراهات الذكاء الاصطناعي:" data-en="2. Teaching Arabic and AI Challenges:">2. مقال تعليم العربية وإكراهات الذكاء الاصطناعي:</span> <a style="color:#d4af37" href="https://cms.qrta.edu.jo/ar/content/%D8%AA%D8%B9%D9%84%D9%8A%D9%85-%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9-%D9%88%D8%A5%D9%83%D8%B1%D8%A7%D9%87%D8%A7%D8%AA-%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A" target="_blank" rel="noopener">افتح المصدر ↗</a></p><br>
+    <p><span data-ar="3. ومضة - هل يمكن الوثوق بالذكاء الاصطناعي بالعربية؟:" data-en="3. Wamda - Can We Trust AI in Arabic?:">3. ومضة - هل يمكن الوثوق بالذكاء الاصطناعي بالعربية؟:</span> <a style="color:#d4af37" href="https://wamda.com/" target="_blank" rel="noopener">افتح المصدر ↗</a></p>
+  </div>
+</section>
+
+<!-- ===== المعرض ===== -->
+<section id="gallery">
+  <h2 data-ar="📸 معرض شرائح البرزنتيشن" data-en="📸 Presentation Slides Gallery">📸 معرض شرائح البرزنتيشن</h2>
+  <p style="color:var(--muted);margin-bottom:20px" data-ar="دوس على أي صورة عشان تشوفها كبيرة" data-en="Click any image to view it large">دوس على أي صورة عشان تشوفها كبيرة</p>
+  <div class="gallery-grid">
+    <img src="slide1.jpg.jpg" alt="الغلاف" onclick="openLightbox(this.src)">
+    <img src="slide2.jpg.jpg" alt="سؤال البحث" onclick="openLightbox(this.src)">
+    <img src="slide3.jpg.jpg" alt="التجربة العملية" onclick="openLightbox(this.src)">
+    <img src="slide4.jpg.jpg" alt="مثال حي" onclick="openLightbox(this.src)">
+    <img src="slide5.jpg.jpg" alt="الثروة اللغوية" onclick="openLightbox(this.src)">
+    <img src="slide6.jpg.jpg" alt="مقارنة النصوص" onclick="openLightbox(this.src)">
+    <img src="slide7.jpg.jpg" alt="الاستبيان" onclick="openLightbox(this.src)">
+    <img src="slide8.jpg.jpg" alt="الأخلاقيات" onclick="openLightbox(this.src)">
+    <img src="slide9.jpg.jpg" alt="النتائج والتوصيات" onclick="openLightbox(this.src)">
+    <img src="slide10.jpg.jpg" alt="الخاتمة" onclick="openLightbox(this.src)">
+  </div>
+  <button class="btn" onclick="openGalleryFromStart()" data-ar="▶️ عرض كل الشرائح" data-en="▶️ View All Slides">▶️ عرض كل الشرائح</button>
+</section>
+
+<div id="lightbox" onclick="closeLightbox()">
+  <span class="close-btn">✖</span>
+  <img id="lightboxImg" src="">
+  <div class="lightbox-controls">
+    <button onclick="prevImg(event)">‹ اللي قبلها</button>
+    <button onclick="nextImg(event)">اللي بعدها ›</button>
+  </div>
+</div>
+
+<footer data-ar="فريق روّاد البيان - موقع البيان" data-en="Rowad Al-Bayan Team - Al-Bayan Website">فريق روّاد البيان - موقع البيان</footer>
+
+<script>
+let isArabic = true;
+function toggleLang(){
+  isArabic = !isArabic;
+  document.documentElement.lang = isArabic ? 'ar' : 'en';
+  document.documentElement.dir = isArabic ? 'rtl' : 'ltr';
+  document.querySelectorAll('[data-ar]').forEach(el => {
+    el.textContent = isArabic ? el.getAttribute('data-ar') : el.getAttribute('data-en');
+  });
+  document.getElementById('langBtn').textContent = isArabic ? 'English' : 'عربي';
+}
+let isDark = true;
+function toggleTheme(){
+  isDark = !isDark;
+  document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+  document.getElementById('themeBtn').textContent = isDark ? '☀️ نهار' : '🌙 ليل';
+}
+const slides = ["slide1.jpg.jpg","slide2.jpg.jpg","slide3.jpg.jpg","slide4.jpg.jpg","slide5.jpg.jpg","slide6.jpg.jpg","slide7.jpg.jpg","slide8.jpg.jpg","slide9.jpg.jpg","slide10.jpg.jpg"];
+let currentIndex = 0;
+function openLightbox(src){
+  currentIndex = slides.indexOf(src);
+  if(currentIndex === -1) currentIndex = 0;
+  document.getElementById('lightboxImg').src = src;
+  document.getElementById('lightbox').classList.add('show');
+}
+function openGalleryFromStart(){ openLightbox(slides[0]); }
+function closeLightbox(){ document.getElementById('lightbox').classList.remove('show'); }
+function nextImg(e){
+  e.stopPropagation();
+  currentIndex = (currentIndex + 1) % slides.length;
+  document.getElementById('lightboxImg').src = slides[currentIndex];
+}
+function prevImg(e){
+  e.stopPropagation();
+  currentIndex = (currentIndex - 1 + slides.length) % slides.length;
+  document.getElementById('lightboxImg').src = slides[currentIndex];
+}
+</script>
+</body>
+</html>
