@@ -187,117 +187,64 @@ function prevImg(e){
   document.getElementById('lightboxImg').src = slides[currentIndex];
 }
 </script>
-</body>
-</html>
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>فريق العمل - مقاول</title>
-<style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:'Cairo',Tahoma,sans-serif}
-body{background:#0e1116;color:#e5e7eb;padding:20px;min-height:100vh}
-.team-center-btn{display:flex;justify-content:center;margin:40px 0 10px}
-.team-open-btn{background:#e67e22;color:#fff;border:none;padding:14px 32px;border-radius:30px;font-weight:800;font-size:16px;cursor:pointer;box-shadow:0 8px 20px rgba(230,126,34,.35)}
-.team-open-btn:hover{background:#d35400;transform:translateY(-2px)}
-.team-modal{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;z-index:999;padding:15px}
-.team-modal.show{display:flex}
-.team-modal-box{background:#1a2029;color:#e5e7eb;width:100%;max-width:480px;border-radius:18px;padding:22px;position:relative;border:1px solid #2a3441;box-shadow:0 20px 50px rgba(0,0,0,.5);animation:teamPop .35s ease}
-@keyframes teamPop{from{opacity:0;transform:translateY(20px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
-.team-close-btn{position:absolute;top:12px;left:12px;width:32px;height:32px;border-radius:50%;border:1px solid #2a3441;background:#0e1116;color:#fff;cursor:pointer;font-size:14px}
-.team-head{text-align:center;margin-bottom:16px}
-.team-head h3{font-size:21px}
-.team-head p{color:#9ca3af;font-size:13px;margin-top:4px}
-.team-list{display:flex;flex-direction:column;gap:10px}
-.team-card{display:flex;align-items:center;gap:12px;background:#222a35;border:1px solid #2a3441;border-radius:14px;padding:12px;animation:teamFade .4s ease both}
-.team-card:nth-child(2){animation-delay:.08s}.team-card:nth-child(3){animation-delay:.16s}.team-card:nth-child(4){animation-delay:.24s}.team-card:nth-child(5){animation-delay:.32s}
-@keyframes teamFade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
-.team-card.team-leader{border:2px solid #e67e22;background:linear-gradient(135deg,#222a35,#2a1a08)}
-.team-avatar{width:44px;height:44px;min-width:44px;border-radius:50%;background:#e67e22;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:18px}
-.team-info{flex:1;display:flex;flex-direction:column}
-.team-info b{font-size:15px}
-.team-info span{font-size:12px;color:#9ca3af}
-.team-badge{background:#e67e22;color:#fff;font-size:11px;font-weight:800;padding:5px 10px;border-radius:20px;white-space:nowrap}
-.team-footer{text-align:center;font-size:11px;color:#9ca3af;margin-top:16px}
-@media(max-width:500px){.team-modal-box{padding:18px 14px}.team-info b{font-size:14px}.team-badge{font-size:10px;padding:4px 8px}}
-</style>
-</head>
-<body>
+<!-- ===== أضف ده بس في آخر موقع البرامج القديم - قبل </body> ===== -->
 
-<!-- زرار في نص الموقع من تحت -->
-<div class="team-center-btn">
-  <button class="team-open-btn" onclick="openTeamModal()">أسماء الفريق</button>
+<!-- 1 - زرار الفريق بس - في النص من تحت -->
+<div style="display:flex;justify-content:center;margin:25px 0">
+  <button onclick="myOpenTeam()" style="background:#facc15;color:#000;border:none;padding:11px 28px;border-radius:25px;font-weight:800;cursor:pointer" data-ar="أسماء الفريق" data-en="Team Names">أسماء الفريق</button>
 </div>
 
-<!-- النافذة -->
-<div id="teamModal" class="team-modal" onclick="if(event.target===this) closeTeamModal()">
-  <div class="team-modal-box">
-    <button class="team-close-btn" onclick="closeTeamModal()">✕</button>
-    <div class="team-head">
-      <h3>أسماء الفريق</h3>
-      <p>فريق تطوير نظام مقاول</p>
+<!-- 2 - نافذة الفريق -->
+<div id="myTeamModal" onclick="if(event.target===this) myCloseTeam()" style="position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:flex-start;justify-content:center;z-index:9999;padding:12px;overflow-y:auto">
+  <div id="myTeamBox" style="background:var(--my-card);color:var(--my-text);width:100%;max-width:430px;border-radius:18px;padding:20px 14px;position:relative;margin:auto;border:1px solid var(--my-line)">
+    <button onclick="myCloseTeam()" style="position:absolute;top:10px;left:10px;width:32px;height:32px;border-radius:50%;border:1px solid var(--my-line);background:var(--my-card2);color:var(--my-text);cursor:pointer;font-weight:800">✕</button>
+    <div style="text-align:center;margin-bottom:14px"><h3 data-ar="أسماء الفريق" data-en="Team Names">أسماء الفريق</h3><p style="color:var(--my-muted);font-size:13px" data-ar="فريق تطوير نظام مقاول" data-en="Muqawel Development Team">فريق تطوير نظام مقاول</p></div>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <div style="display:flex;align-items:center;gap:10px;background:var(--my-card2);border:2px solid #facc15;border-radius:14px;padding:12px"><div style="width:42px;height:42px;min-width:42px;border-radius:50%;background:#facc15;color:#000;display:flex;align-items:center;justify-content:center;font-weight:900">أ</div><div style="flex:1"><b data-ar="أحمد محمد معوض" data-en="Ahmed Mohamed Moawad">أحمد محمد معوض</b><br><span style="font-size:11px;color:var(--my-muted)" data-ar="قائد فريق التطوير" data-en="Team Leader">قائد فريق التطوير</span></div><span style="background:#facc15;color:#000;font-size:11px;font-weight:800;padding:5px 8px;border-radius:20px" data-ar="👑 القائد" data-en="👑 Leader">👑 القائد</span></div>
+      <div style="display:flex;align-items:center;gap:10px;background:var(--my-card2);border:1px solid var(--my-line);border-radius:14px;padding:12px"><div style="width:42px;height:42px;min-width:42px;border-radius:50%;background:#facc15;color:#000;display:flex;align-items:center;justify-content:center;font-weight:900">ع</div><div><b data-ar="عبد الرحمن طاهر صدقي" data-en="Abdelrahman Taher Sedky">عبد الرحمن طاهر صدقي</b><br><span style="font-size:11px;color:var(--my-muted)" data-ar="فريق التطوير" data-en="Dev Team">فريق التطوير</span></div></div>
+      <div style="display:flex;align-items:center;gap:10px;background:var(--my-card2);border:1px solid var(--my-line);border-radius:14px;padding:12px"><div style="width:42px;height:42px;min-width:42px;border-radius:50%;background:#facc15;color:#000;display:flex;align-items:center;justify-content:center;font-weight:900">ع</div><div><b data-ar="عبد الرحمن حازم جمال" data-en="Abdelrahman Hazem Gamal">عبد الرحمن حازم جمال</b><br><span style="font-size:11px;color:var(--my-muted)" data-ar="فريق التطوير" data-en="Dev Team">فريق التطوير</span></div></div>
+      <div style="display:flex;align-items:center;gap:10px;background:var(--my-card2);border:1px solid var(--my-line);border-radius:14px;padding:12px"><div style="width:42px;height:42px;min-width:42px;border-radius:50%;background:#facc15;color:#000;display:flex;align-items:center;justify-content:center;font-weight:900">ع</div><div><b data-ar="عبد الرحمن إبراهيم محمد" data-en="Abdelrahman Ibrahim Mohamed">عبد الرحمن إبراهيم محمد</b><br><span style="font-size:11px;color:#888" data-ar="فريق التطوير" data-en="Dev Team">فريق التطوير</span></div></div>
+      <div style="display:flex;align-items:center;gap:10px;background:var(--my-card2);border:1px solid var(--my-line);border-radius:14px;padding:12px"><div style="width:42px;height:42px;min-width:42px;border-radius:50%;background:#facc15;color:#000;display:flex;align-items:center;justify-content:center;font-weight:900">م</div><div><b data-ar="مازن محمد عبد العظيم" data-en="Mazen Mohamed Abdelazim">مازن محمد عبد العظيم</b><br><span style="font-size:11px;color:var(--my-muted)" data-ar="فريق التطوير" data-en="Dev Team">فريق التطوير</span></div></div>
     </div>
-
-    <div class="team-list">
-      <div class="team-card team-leader">
-        <div class="team-avatar">أ</div>
-        <div class="team-info">
-          <b>أحمد محمد معوض</b>
-          <span>قائد فريق التطوير</span>
-        </div>
-        <span class="team-badge">👑 القائد</span>
-      </div>
-
-      <div class="team-card">
-        <div class="team-avatar">ع</div>
-        <div class="team-info">
-          <b>عبد الرحمن طاهر صدقي</b>
-          <span>فريق التطوير</span>
-        </div>
-      </div>
-
-      <div class="team-card">
-        <div class="team-avatar">ع</div>
-        <div class="team-info">
-          <b>عبد الرحمن حازم جمال</b>
-          <span>فريق التطوير</span>
-        </div>
-      </div>
-
-      <div class="team-card">
-        <div class="team-avatar">ع</div>
-        <div class="team-info">
-          <b>عبد الرحمن إبراهيم محمد</b>
-          <span>فريق التطوير</span>
-        </div>
-      </div>
-
-      <div class="team-card">
-        <div class="team-avatar">م</div>
-        <div class="team-info">
-          <b>مازن محمد عبد العظيم</b>
-          <span>فريق التطوير</span>
-        </div>
-      </div>
-    </div>
-
-    <p class="team-footer">© 2026 MUQAWEL - جميع الحقوق محفوظة</p>
   </div>
 </div>
 
+<style>
+/* دي بس عشان الفريق يمشي مع نهار / ليل القديم بتاعك */
+html[data-theme="dark"]{--my-card:#111a3a;--my-card2:#1a2450;--my-text:#fff;--my-muted:#cbd5e1;--my-line:rgba(255,255,255,.12)}
+html[data-theme="light"]{--my-card:#fff;--my-card2:#f1f5f9;--my-text:#0f172a;--my-muted:#64748b;--my-line:#e2e8f0}
+html:not([data-theme]){--my-card:#111a3a;--my-card2:#1a2450;--my-text:#fff;--my-muted:#cbd5e1;--my-line:rgba(255,255,255,.12)}
+@media (max-width:360px){ #myTeamBox{padding:14px 10px} }
+@media (min-width:769px){ #myTeamBox{max-width:500px} }
+</style>
+
 <script>
-function openTeamModal(){
-  document.getElementById('teamModal').classList.add('show');
-  document.body.style.overflow = 'hidden';
-}
-function closeTeamModal(){
-  document.getElementById('teamModal').classList.remove('show');
-  document.body.style.overflow = '';
-}
-document.addEventListener('keydown', function(e){
-  if(e.key === 'Escape') closeTeamModal();
-});
+// ===== دي بس - بتربط الفريق بالزرارين القديمين بتوعك =====
+function myOpenTeam(){ document.getElementById('myTeamModal').style.display='flex'; }
+function myCloseTeam(){ document.getElementById('myTeamModal').style.display='none'; }
+
+// ده اللي بيخلي الفريق يتبدل لما تدوس على زرار اللغة القديم بتاعك
+// هو بيراقب الـ html، أول ما الـ dir يتغير من rtl لـ ltr، بيغير الأسامي معاه
+let myOldDir = document.documentElement.dir;
+setInterval(function(){
+  let nowDir = document.documentElement.dir;
+  if(nowDir !== myOldDir){
+    myOldDir = nowDir;
+    let isAr = nowDir === 'rtl';
+    document.querySelectorAll('#myTeamModal [data-ar], #myTeamBox [data-ar]').forEach(function(el){
+      el.textContent = isAr ? el.getAttribute('data-ar') : el.getAttribute('data-en');
+    });
+    // وبرضه زرار الفريق اللي تحت
+    document.querySelectorAll('button[data-ar]').forEach(function(el){
+      if(el.textContent.includes('الفريق') || el.textContent.includes('Team')){
+        el.textContent = isAr ? el.getAttribute('data-ar') : el.getAttribute('data-en');
+      }
+    });
+  }
+}, 300);
 </script>
+<!-- ===== نهاية الإضافة ===== -->
 </body>
 </html>
+
+    
